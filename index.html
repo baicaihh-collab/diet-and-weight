@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>饮食体重记录</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7D5F96"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#F6EDD9;--card:#FCF7EA;--ink:#4A3A55;--p:#9A7DB2;--pd:#7D5F96;--pl:#E6DAEE;--line:#E9DDC2;--mute:#9A8BA0;--cream:#FFFBF0;--inp:#FFFAF0;--flw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%239A7DB2' fill-opacity='.2'><circle cx='18' cy='12' r='5'/><circle cx='26' cy='18' r='5'/><circle cx='18' cy='24' r='5'/><circle cx='10' cy='18' r='5'/></g><circle cx='18' cy='18' r='2.6' fill='%23E9C46A' fill-opacity='.55'/><ellipse cx='54' cy='52' rx='9' ry='4' transform='rotate(-35 54 52)' fill='%237FA88A' fill-opacity='.2'/><circle cx='54' cy='14' r='2' fill='%239A7DB2' fill-opacity='.2'/><circle cx='20' cy='56' r='2' fill='%239A7DB2' fill-opacity='.2'/></svg>");--flwl:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%23FFFBF0' fill-opacity='.18'><circle cx='18' cy='12' r='5'/><circle cx='26' cy='18' r='5'/><circle cx='18' cy='24' r='5'/><circle cx='10' cy='18' r='5'/></g><circle cx='18' cy='18' r='2.6' fill='%23E9C46A' fill-opacity='.55'/><ellipse cx='54' cy='52' rx='9' ry='4' transform='rotate(-35 54 52)' fill='%23FFFBF0' fill-opacity='.18'/><circle cx='54' cy='14' r='2' fill='%23FFFBF0' fill-opacity='.18'/><circle cx='20' cy='56' r='2' fill='%23FFFBF0' fill-opacity='.18'/></svg>");--bloom:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><g fill='%23C9B3DC' fill-opacity='.8'><circle cx='25' cy='17' r='6'/><circle cx='19.5' cy='24.6' r='6'/><circle cx='10.5' cy='21.7' r='6'/><circle cx='10.5' cy='12.3' r='6'/><circle cx='19.5' cy='9.4' r='6'/></g><circle cx='17' cy='17' r='3.6' fill='%23E9C46A'/></svg>")}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) var(--flw);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+h1,h2,h3{font-family:"Songti SC","Noto Serif SC",SimSun,serif;margin:0;color:var(--pd)}
+header{background:var(--pd) var(--flwl);color:var(--bg);padding:14px 18px 0}
+header h1{color:var(--bg);font-size:22px;letter-spacing:2px}
+nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+nav button{flex:1;min-width:64px;border:0;background:transparent;color:var(--pl);padding:9px 6px;font:inherit;border-radius:10px 10px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--pd);font-weight:700}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:linear-gradient(135deg,var(--p),var(--pd));color:var(--bg);border-radius:14px;padding:10px 14px}
+.stat small{color:var(--pl);display:block}
+.stat b{font:700 22px "Songti SC",serif}
+.stat.alt{background:var(--card);color:var(--pd);border:1px solid var(--line)}.stat.alt small{color:var(--mute)}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
+textarea{width:100%;min-height:60px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.row>div{flex:1;min-width:90px}.row input,.row select{width:100%}
+.btn{background:var(--p);color:var(--cream);border:0;border-radius:9px;padding:8px 16px;font:inherit;cursor:pointer;margin-top:10px}
+.btn:hover{background:var(--pd)}.btn.ghost{background:transparent;color:var(--p);border:1px solid var(--p)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{text-align:center;color:var(--mute);font-size:12px}
+.d{aspect-ratio:1/1;min-height:46px;border:1px solid var(--line);border-radius:9px;background:var(--inp);padding:3px 5px;cursor:pointer;position:relative;overflow:hidden;font-size:13px}
+.d.e{visibility:hidden}.d.t{border-color:var(--p);border-width:2px}.d.s{background:var(--pl)}
+.d i{position:absolute;right:4px;bottom:3px;font-style:normal;background:var(--p);color:var(--bg);border-radius:9px;padding:0 6px;font-size:11px}
+.d img{position:absolute;inset:auto 0 0 0;width:100%;height:55%;object-fit:cover;opacity:.85}
+.mb{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.meal{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.meal img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer}
+.tag{background:var(--pl);color:var(--pd);border-radius:6px;padding:0 6px;font-size:12px;margin-right:6px}
+.meal p{margin:2px 0;white-space:pre-wrap}.grow{flex:1}
+.wl{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line)}
+svg{width:100%;height:auto;display:block}
+.empty{color:var(--mute);padding:8px 0}
+#lb{display:none;position:fixed;inset:0;background:#2b1d33dd;align-items:center;justify-content:center;z-index:9}
+#lb img{max-width:92%;max-height:92%;border-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B2431;--card:#372E3E;--ink:#F1E8D6;--p:#B79BCC;--pd:#6F5586;--pl:#4B3E57;--line:#4B4054;--mute:#ABA0B2;--inp:#2B2431;}}
+:root[data-theme="dark"]{--bg:#2B2431;--card:#372E3E;--ink:#F1E8D6;--p:#B79BCC;--pd:#6F5586;--pl:#4B3E57;--line:#4B4054;--mute:#ABA0B2;--inp:#2B2431;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pane{display:none}.pane.on{display:block}
+nav{padding-bottom:12px}nav button{border-radius:20px}nav button.on{background:var(--cream)}
+.scal{height:14px;background:radial-gradient(circle at 12px 0,var(--pd) 11px,transparent 12px) 0 0/24px 14px repeat-x}
+.card::after{content:"";position:absolute;top:8px;right:10px;width:34px;height:34px;background:var(--bloom) center/contain no-repeat;pointer-events:none}
+#md{display:none;position:fixed;inset:0;background:#4a3a55aa;align-items:center;justify-content:center;z-index:9;padding:20px}
+#md .box{background:var(--card);border-radius:18px;padding:22px 26px;max-width:360px;text-align:center;font-size:17px;line-height:1.8}
+</style></head><body>
+<header><h1>🌿 饮食 · 体重记录</h1>
+<nav id="nav"></nav></header><div class="scal"></div>
+<main>
+<div class="pane" id="p0"></div><div class="pane" id="p1"></div><div class="pane" id="p2"></div>
+</main>
+<div id="md"><div class="box"><div id="mdt"></div><div id="mdb" style="margin-top:6px"></div></div></div>
+<div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
+<script>
+const K='dietWeightV1',$=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DEF={height:0,unit:'kg',goal:{w:0,date:''},weights:[],meals:[]};
+let S=JSON.parse(JSON.stringify(DEF));
+const DB={open(){return new Promise((a,b)=>{const r=indexedDB.open('dietWeight',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)})},
+async get(){const d=await this.open();return new Promise(a=>{const q=d.transaction('kv').objectStore('kv').get('S');q.onsuccess=()=>a(q.result);q.onerror=()=>a(null)})},
+async set(v){const d=await this.open();return new Promise((a,b)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,'S');t.oncomplete=a;t.onerror=()=>b(t.error)})}};
+function show(h,ok){$('#mdt').innerHTML=h;window._ok=ok;$('#mdb').innerHTML=ok?'<button class="btn ghost" onclick="hide()">取消</button> <button class="btn" onclick="hide();_ok()">确定</button>':'<button class="btn" onclick="hide()">知道了</button>';$('#md').style.display='flex'}
+function hide(){$('#md').style.display='none'}
+const note=m=>show(esc(m)),ask=(m,f)=>show(esc(m),f);
+function save(){DB.set(JSON.parse(JSON.stringify(S))).catch(()=>note('保存失败，请先点「导出备份」保存数据。'))}
+const today=ymd(new Date());let cur=new Date(),sel=today,tab=0;
+const U=()=>S.unit==='jin'?'斤':'公斤',D=kg=>S.unit==='jin'?kg*2:kg,f1=v=>(Math.round(v*10)/10).toFixed(1);
+const sortedW=()=>[...S.weights].sort((a,b)=>a.t<b.t?-1:1);
+const bmi=kg=>S.height>0?kg/Math.pow(S.height/100,2):null;
+const NAMES=['饮食','体重','目标与备份'];
+function setTab(i){tab=i;$('#nav').innerHTML=NAMES.map((n,j)=>`<button class="${j==i?'on':''}" onclick="setTab(${j})">${n}</button>`).join('');
+document.querySelectorAll('.pane').forEach((e,j)=>e.classList.toggle('on',j==i));[diet,wt,goal][i]()}
+function hm(id,h,m){let a='',b='';for(let i=0;i<24;i++)a+=`<option ${i==h?'selected':''}>${p2(i)}</option>`;for(let i=0;i<60;i++)b+=`<option ${i==m?'selected':''}>${p2(i)}</option>`;
+return `<div><label>时</label><select id="${id}h">${a}</select></div><div><label>分</label><select id="${id}m">${b}</select></div>`}
+
+/* 折线图 */
+function chart(pts,o){if(!pts.length)return '<div class="empty">还没有数据</div>';
+const W=640,H=210,L=46,R=12,T=12,B=26;let xs=pts.map(p=>p.t),ys=pts.map(p=>p.v);
+if(o.ref!=null)ys.push(o.ref);if(o.band)ys.push(...o.band);
+let x0=Math.min(...xs),x1=Math.max(...xs);if(x0==x1){x0-=864e5;x1+=864e5}
+let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0||1)*.15;y0-=pad;y1+=pad;
+const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+let s=`<svg viewBox="0 0 ${W} ${H}">`;
+if(o.band)s+=`<rect x="${L}" y="${Y(o.band[1])}" width="${W-L-R}" height="${Y(o.band[0])-Y(o.band[1])}" fill="#E6DAEE" opacity=".55"/><text x="${L+4}" y="${Y(o.band[1])+12}" font-size="10" fill="#9A7DB2">${o.bandLabel}</text>`;
+for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E9DDC2"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#9A8BA0">${f1(v)}</text>`}
+for(let i=0;i<=4;i++){const t=x0+(x1-x0)*i/4,d=new Date(t);s+=`<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#9A8BA0">${d.getMonth()+1}/${d.getDate()}</text>`}
+if(o.ref!=null)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#7D5F96" stroke-dasharray="6 4"/><text x="${W-R}" y="${Y(o.ref)-4}" font-size="11" text-anchor="end" fill="#7D5F96">${o.refLabel}</text>`;
+s+=`<polyline fill="none" stroke="#9A7DB2" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.t)+','+Y(p.v)).join(' ')}"/>`;
+pts.forEach(p=>s+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4" fill="#FCF7EA" stroke="#9A7DB2" stroke-width="2"><title>${p.l}：${f1(p.v)}</title></circle>`);
+return s+'</svg>'}
+
+/* 体重总览 */
+function wstats(){const w=sortedW(),l=w[w.length-1];if(!l)return '<div class="card">先记录第一条体重吧。身高和目标在「目标与备份」里设置。</div>';
+const b=bmi(l.kg),g=S.goal;let t=`<div class="stat"><small>当前体重</small><b>${f1(D(l.kg))} ${U()}</b></div><div class="stat"><small>BMI</small><b>${b?f1(b):'—'}</b></div>`;
+if(g.w>0){const d=l.kg-g.w;t+=`<div class="stat alt"><small>${d>0?'距目标还差':'已低于目标'}</small><b>${f1(Math.abs(D(d)))} ${U()}</b></div>`;
+if(g.date){const n=Math.ceil((new Date(g.date+'T23:59')-new Date())/864e5);t+=`<div class="stat alt"><small>剩余天数</small><b>${n>=0?n+' 天':'已到期'}</b></div>`;if(n>0&&d>0)t+=`<div class="stat alt"><small>平均每周需减</small><b>${f1(D(d)/n*7)} ${U()}</b></div>`}}
+return `<div class="stats">${t}</div>`}
+function wcharts(){const w=sortedW(),L=r=>r.t.replace('T',' ');
+const pw=w.map(r=>({t:Date.parse(r.t),v:D(r.kg),l:L(r)})),pb=S.height>0?w.map(r=>({t:Date.parse(r.t),v:bmi(r.kg),l:L(r)})):[];
+return `<div class="card"><h3>📈 体重（${U()}）</h3>${chart(pw,{ref:S.goal.w>0?D(S.goal.w):null,refLabel:'目标 '+f1(D(S.goal.w))})}</div><div class="card"><h3>🌿 BMI</h3>${S.height>0?chart(pb,{band:[18.5,24],bandLabel:'正常范围 18.5–24'}):'<div class="empty">请先在「目标与备份」里填写身高。</div>'}</div>`}
+function remind(kg){const g=S.goal;let m;
+if(!(g.w>0))m='还没有设置目标体重，去「目标与备份」设置一个吧。';
+else{const d=kg-g.w;if(d<=0)m=`🎉 已达到目标！比目标低 ${f1(Math.abs(D(d)))} ${U()}。`;
+else{m=`距离目标还有 <b>${f1(D(d))} ${U()}</b>`;
+if(g.date){const n=Math.ceil((new Date(g.date+'T23:59')-new Date())/864e5);m+=n>0?`，还剩 <b>${n}</b> 天，平均每周约需减 <b>${f1(D(d)/n*7)} ${U()}</b>。`:'，目标日期已过，可以去重新设定。'}else m+='。'}}
+show(`已记录 ${f1(D(kg))} ${U()}<br>${m}`)}
+function dstats(){const ym=today.slice(0,7),ms=S.meals,mm=ms.filter(e=>e.date.startsWith(ym)),days=new Set(ms.map(e=>e.date));
+let st=0,d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);while(days.has(ymd(d))){st++;d.setDate(d.getDate()-1)}
+const c=(a,x,y)=>`<div class="stat ${a}"><small>${x}</small><b>${y}</b></div>`;
+return `<div class="stats">${c('','今天已记录',ms.filter(e=>e.date==today).length+' 餐')}${c('','连续记录',st+' 天')}${c('alt','本月记录天数',new Set(mm.map(e=>e.date)).size+' 天')}${c('alt','本月共记录',mm.length+' 餐')}${c('alt','本月照片',mm.filter(e=>e.img).length+' 张')}</div>`}
+
+/* 饮食 */
+function diet(){const y=cur.getFullYear(),m=cur.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+let c=['一','二','三','四','五','六','日'].map(d=>`<div class="h">${d}</div>`).join('')+'<div class="d e"></div>'.repeat(first);
+for(let d=1;d<=n;d++){const k=`${y}-${p2(m+1)}-${p2(d)}`,ms=S.meals.filter(e=>e.date==k),im=ms.find(e=>e.img);
+c+=`<div class="d ${k==today?'t':''} ${k==sel?'s':''}" onclick="sel='${k}';diet()">${d}${im?`<img src="${im.img}">`:''}${ms.length?`<i>${ms.length}</i>`:''}</div>`}
+const ms=S.meals.filter(e=>e.date==sel).sort((a,b)=>a.time<b.time?-1:1);
+$('#p0').innerHTML=`<div class="card"><h3>🍚 记录饮食</h3><div class="row"><div><label>日期</label><input type="date" id="md2" value="${sel}" onchange="if(this.value){sel=this.value;cur=new Date(sel+'T00:00');diet()}"></div>${hm('m',new Date().getHours(),new Date().getMinutes())}<div><label>餐次</label><select id="mt"><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select></div></div>
+<label>吃了什么</label><textarea id="mx" placeholder="例如：燕麦粥一碗、鸡蛋两个"></textarea>
+<label>照片（可选）</label><input type="file" id="mf" accept="image/*"><br><button class="btn" onclick="addMeal()">保存这一餐</button></div>`+dstats()+`<div class="card"><div class="mb"><button class="btn ghost" onclick="mon(-1)">‹</button><h3>${y} 年 ${m+1} 月</h3><button class="btn ghost" onclick="mon(1)">›</button></div><div class="cal">${c}</div></div>
+<div class="card"><h3>${sel} 的饮食</h3>${ms.map(e=>`<div class="meal">${e.img?`<img src="${e.img}" onclick="big(this.src)">`:''}<div class="grow"><span class="tag">${e.type}</span>${e.time}<p>${esc(e.text||'')}</p></div><button class="x" onclick="delMeal('${e.id}')">✕</button></div>`).join('')||'<div class="empty">这天还没有记录。</div>'}</div>`}
+function mon(d){cur=new Date(cur.getFullYear(),cur.getMonth()+d,1);diet()}
+function big(s){$('#lbi').src=s;$('#lb').style.display='flex'}
+function addMeal(){const f=$('#mf').files[0],text=$('#mx').value.trim();if(!text&&!f)return note('请写点文字或选一张照片');
+const push=img=>{S.meals.push({id:Date.now()+''+Math.random().toString(36).slice(2,5),date:sel,time:$('#mh').value+':'+$('#mm').value,type:$('#mt').value,text,img});save();diet()};
+if(!f)return push('');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);push(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)}
+function delMeal(id){ask('删除这条饮食记录？',()=>{S.meals=S.meals.filter(e=>e.id!=id);save();diet()})}
+
+/* 体重 */
+function wt(){const n=new Date(),w=sortedW().reverse();
+$('#p1').innerHTML=`<div class="card"><h3>⚖️ 记录体重</h3><div class="row"><div><label>日期</label><input type="date" id="wd" value="${today}"></div>${hm('w',n.getHours(),n.getMinutes())}</div>
+<div class="row"><div><label>体重</label><input type="number" id="wv" step="0.1" min="0" inputmode="decimal"></div><div><label>单位</label><select id="wu"><option value="kg" ${S.unit=='kg'?'selected':''}>公斤</option><option value="jin" ${S.unit=='jin'?'selected':''}>斤</option></select></div></div>
+<button class="btn" onclick="addW()">保存体重</button></div>`+wstats()+wcharts()+`<div class="card"><h3>历史记录（显示单位：${U()}）</h3>${w.map(r=>`<div class="wl"><span>${r.t.replace('T',' ')}</span><span><b>${f1(D(r.kg))} ${U()}</b>${S.height>0?'　BMI '+f1(bmi(r.kg)):''} <button class="x" onclick="delW('${r.id}')">✕</button></span></div>`).join('')||'<div class="empty">暂无记录。</div>'}</div>`}
+function addW(){const v=parseFloat($('#wv').value);if(!(v>0)||!$('#wd').value)return note('请填写日期和体重');
+S.weights.push({id:Date.now()+'',t:`${$('#wd').value}T${$('#wh').value}:${$('#wm').value}`,kg:$('#wu').value=='jin'?v/2:v});save();wt();remind(S.weights[S.weights.length-1].kg)}
+function delW(id){ask('删除这条体重记录？',()=>{S.weights=S.weights.filter(e=>e.id!=id);save();wt()})}
+
+/* 目标与备份 */
+function goal(){$('#p2').innerHTML=(S.height>0?'':'<div class="card"><b>欢迎使用！</b>先填写身高，就能看到 BMI；再设一个目标体重和日期，每次记录体重都会提醒你离目标还有多远。</div>')+`<div class="card"><h3>🎯 基本设置</h3><div class="row"><div><label>身高（厘米，用于计算 BMI）</label><input type="number" id="gh" value="${S.height||''}"></div>
+<div><label>显示单位</label><select id="gu"><option value="kg" ${S.unit=='kg'?'selected':''}>公斤</option><option value="jin" ${S.unit=='jin'?'selected':''}>斤</option></select></div></div>
+<div class="row"><div><label>目标体重（按上面所选单位）</label><input type="number" step="0.1" id="gw" value="${S.goal.w?f1(D(S.goal.w)):''}"></div>
+<div><label>目标日期</label><input type="date" id="gd" value="${S.goal.date}"></div></div>
+<button class="btn" onclick="saveGoal()">保存设置</button></div>
+<div class="card"><h3>备份</h3><p class="empty">数据保存在本机应用里，容量足够存很多照片。换电脑或重装前，请先导出备份。</p>
+<button class="btn" onclick="exp()">导出备份文件</button> <label class="btn ghost" style="display:inline-block;color:var(--p)">导入备份<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label></div>`}
+function saveGoal(){const u=$('#gu').value;S.unit=u;S.height=parseFloat($('#gh').value)||0;const g=parseFloat($('#gw').value)||0;S.goal={w:u=='jin'?g/2:g,date:$('#gd').value};save();setTab(1)}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='饮食体重备份-'+today+'.json';document.body.appendChild(a);a.click();a.remove()}
+function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.weights)||!Array.isArray(d.meals))throw 0;ask('导入会覆盖当前所有数据，确定吗？',()=>{S=Object.assign({},DEF,d);save();setTab(0)})}catch(e){note('这不是有效的备份文件')}};r.readAsText(f)}
+(async()=>{let d=null;try{d=await DB.get()}catch(e){}
+if(!d){try{d=JSON.parse(localStorage.getItem(K))}catch(e){}}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),d||{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+setTab(S.height>0?0:2)})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
