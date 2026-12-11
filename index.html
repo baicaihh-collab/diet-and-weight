@@ -2,65 +2,55 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>饮食体重记录</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7D5F96"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6B4F94"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#F6EDD9;--card:#FCF7EA;--ink:#4A3A55;--p:#9A7DB2;--pd:#7D5F96;--pl:#E6DAEE;--line:#E9DDC2;--mute:#9A8BA0;--cream:#FFFBF0;--inp:#FFFAF0;--flw:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%239A7DB2' fill-opacity='.2'><circle cx='18' cy='12' r='5'/><circle cx='26' cy='18' r='5'/><circle cx='18' cy='24' r='5'/><circle cx='10' cy='18' r='5'/></g><circle cx='18' cy='18' r='2.6' fill='%23E9C46A' fill-opacity='.55'/><ellipse cx='54' cy='52' rx='9' ry='4' transform='rotate(-35 54 52)' fill='%237FA88A' fill-opacity='.2'/><circle cx='54' cy='14' r='2' fill='%239A7DB2' fill-opacity='.2'/><circle cx='20' cy='56' r='2' fill='%239A7DB2' fill-opacity='.2'/></svg>");--flwl:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='72'><g fill='%23FFFBF0' fill-opacity='.18'><circle cx='18' cy='12' r='5'/><circle cx='26' cy='18' r='5'/><circle cx='18' cy='24' r='5'/><circle cx='10' cy='18' r='5'/></g><circle cx='18' cy='18' r='2.6' fill='%23E9C46A' fill-opacity='.55'/><ellipse cx='54' cy='52' rx='9' ry='4' transform='rotate(-35 54 52)' fill='%23FFFBF0' fill-opacity='.18'/><circle cx='54' cy='14' r='2' fill='%23FFFBF0' fill-opacity='.18'/><circle cx='20' cy='56' r='2' fill='%23FFFBF0' fill-opacity='.18'/></svg>");--bloom:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><g fill='%23C9B3DC' fill-opacity='.8'><circle cx='25' cy='17' r='6'/><circle cx='19.5' cy='24.6' r='6'/><circle cx='10.5' cy='21.7' r='6'/><circle cx='10.5' cy='12.3' r='6'/><circle cx='19.5' cy='9.4' r='6'/></g><circle cx='17' cy='17' r='3.6' fill='%23E9C46A'/></svg>")}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg) var(--flw);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
-h1,h2,h3{font-family:"Songti SC","Noto Serif SC",SimSun,serif;margin:0;color:var(--pd)}
-header{background:var(--pd) var(--flwl);color:var(--bg);padding:14px 18px 0}
-header h1{color:var(--bg);font-size:22px;letter-spacing:2px}
-nav{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
-nav button{flex:1;min-width:64px;border:0;background:transparent;color:var(--pl);padding:9px 6px;font:inherit;border-radius:10px 10px 0 0;cursor:pointer}
-nav button.on{background:var(--bg);color:var(--pd);font-weight:700}
-main{max-width:860px;margin:0 auto;padding:16px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-.card h3{font-size:17px;margin-bottom:8px}
+:root{--bg:#F7F1E3;--card:#FFFDF7;--ink:#3F3550;--p:#8B6BB1;--pd:#6B4F94;--pl:#EBE2F5;--line:#EADFC8;--mute:#8E8499;--cream:#FFFBF0;--inp:#FFFFFF}
+@media(prefers-color-scheme:dark){:root{--bg:#241F2B;--card:#302937;--ink:#F1E8D6;--p:#A98BCF;--pd:#5A4378;--pl:#443A52;--line:#454050;--mute:#A99FB0;--inp:#241F2B}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:linear-gradient(135deg,var(--p),var(--pd));color:var(--cream);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-radius:0 0 22px 22px}
+h1{margin:0;font:700 21px "Songti SC","Noto Serif SC",serif;letter-spacing:2px}h3{margin:0 0 8px;font-size:17px}
+nav{display:flex;gap:6px;margin-top:10px}nav button{flex:1;border:0;background:#ffffff2b;color:var(--cream);padding:9px 6px;font:inherit;border-radius:20px;cursor:pointer}nav button.on{background:var(--cream);color:var(--pd);font-weight:700}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:linear-gradient(135deg,var(--p),var(--pd));color:var(--bg);border-radius:14px;padding:10px 14px}
-.stat small{color:var(--pl);display:block}
-.stat b{font:700 22px "Songti SC",serif}
-.stat.alt{background:var(--card);color:var(--pd);border:1px solid var(--line)}.stat.alt small{color:var(--mute)}
+.stat{background:var(--p);color:#fff;border-radius:14px;padding:10px 14px}.stat small{display:block;opacity:.85}.stat b{font:700 22px "Songti SC",serif}
+.stat.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.stat.alt small{color:var(--mute);opacity:1}
 label{display:block;font-size:13px;color:var(--mute);margin:8px 0 2px}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
-textarea{width:100%;min-height:60px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
-.row>div{flex:1;min-width:90px}.row input,.row select{width:100%}
-.btn{background:var(--p);color:var(--cream);border:0;border-radius:9px;padding:8px 16px;font:inherit;cursor:pointer;margin-top:10px}
-.btn:hover{background:var(--pd)}.btn.ghost{background:transparent;color:var(--p);border:1px solid var(--p)}
-.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .h{text-align:center;color:var(--mute);font-size:12px}
-.d{aspect-ratio:1/1;min-height:46px;border:1px solid var(--line);border-radius:9px;background:var(--inp);padding:3px 5px;cursor:pointer;position:relative;overflow:hidden;font-size:13px}
-.d.e{visibility:hidden}.d.t{border-color:var(--p);border-width:2px}.d.s{background:var(--pl)}
-.d i{position:absolute;right:4px;bottom:3px;font-style:normal;background:var(--p);color:var(--bg);border-radius:9px;padding:0 6px;font-size:11px}
-.d img{position:absolute;inset:auto 0 0 0;width:100%;height:55%;object-fit:cover;opacity:.85}
-.mb{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.meal{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
-.meal img{width:72px;height:72px;object-fit:cover;border-radius:8px;cursor:pointer}
-.tag{background:var(--pl);color:var(--pd);border-radius:6px;padding:0 6px;font-size:12px;margin-right:6px}
-.meal p{margin:2px 0;white-space:pre-wrap}.grow{flex:1}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:64px}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>div{flex:1;min-width:90px}.row input,.row select{width:100%}
+.row2{display:flex;gap:8px;align-items:center;margin-top:10px}.grow{flex:1}.mute{color:var(--mute);font-size:13px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}.btn.ghost{background:transparent;color:var(--p);border:1.5px solid var(--p)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px}
+.chips{display:flex;gap:8px;margin-bottom:6px}.chip{flex:1;border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:12px;padding:8px 0;font:inherit;cursor:pointer}.chip.on{background:var(--c);font-weight:700;color:#3F3550}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .h{text-align:center;color:var(--mute);font-size:12px}
+.d{min-height:58px;border:1px solid var(--line);border-radius:10px;background:var(--inp);padding:4px 6px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.d.e{visibility:hidden}.d.t{border:2px solid var(--p)}.d.s{background:var(--pl)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}.dots b{width:9px;height:9px;border-radius:50%}
+.mb{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mb h3{margin:0}
+.meal{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}.meal img{width:72px;height:72px;object-fit:cover;border-radius:10px;cursor:pointer}.meal p{margin:2px 0;white-space:pre-wrap}
+.tag{color:#3F3550;border-radius:6px;padding:0 8px;font-size:13px}
 .wl{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed var(--line)}
-svg{width:100%;height:auto;display:block}
-.empty{color:var(--mute);padding:8px 0}
-#lb{display:none;position:fixed;inset:0;background:#2b1d33dd;align-items:center;justify-content:center;z-index:9}
-#lb img{max-width:92%;max-height:92%;border-radius:10px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B2431;--card:#372E3E;--ink:#F1E8D6;--p:#B79BCC;--pd:#6F5586;--pl:#4B3E57;--line:#4B4054;--mute:#ABA0B2;--inp:#2B2431;}}
-:root[data-theme="dark"]{--bg:#2B2431;--card:#372E3E;--ink:#F1E8D6;--p:#B79BCC;--pd:#6F5586;--pl:#4B3E57;--line:#4B4054;--mute:#ABA0B2;--inp:#2B2431;}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.pane{display:none}.pane.on{display:block}
-nav{padding-bottom:12px}nav button{border-radius:20px}nav button.on{background:var(--cream)}
-.scal{height:14px;background:radial-gradient(circle at 12px 0,var(--pd) 11px,transparent 12px) 0 0/24px 14px repeat-x}
-.card::after{content:"";position:absolute;top:8px;right:10px;width:34px;height:34px;background:var(--bloom) center/contain no-repeat;pointer-events:none}
-#md{display:none;position:fixed;inset:0;background:#4a3a55aa;align-items:center;justify-content:center;z-index:9;padding:20px}
+.big{width:100%;padding:14px;font-size:22px;font-weight:600;font-family:inherit;color:var(--ink);background:var(--pl);border:2px dashed var(--p);border-radius:12px;cursor:pointer}
+.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;font:inherit;font-size:18px;border:2px solid var(--p);background:transparent;color:var(--ink);border-radius:12px;cursor:pointer}.seg button.on{background:var(--p);color:#fff;font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.keys button{height:58px;font-size:26px;font-family:inherit;border:0;border-radius:12px;background:var(--pl);color:var(--ink);cursor:pointer}.keys button:active{background:var(--p);color:#fff}
+.pdt{text-align:center;color:var(--mute)}.pdv{text-align:center;font:700 40px "Songti SC",serif;margin:4px 0}.pdv small{font-size:16px;margin-left:6px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}.empty{color:var(--mute);padding:8px 0}
+#md,#lb,#dy,#pd{display:none;position:fixed;inset:0;background:#2b1d3399;align-items:center;justify-content:center;padding:20px}
+#dy{z-index:8;align-items:flex-end;padding:0}#md{z-index:9}#lb{z-index:10}#pd{z-index:11;align-items:flex-end;padding:0}#lb img{max-width:92%;max-height:92%;border-radius:10px}
+.sheet{background:var(--card);width:100%;max-width:460px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
 #md .box{background:var(--card);border-radius:18px;padding:22px 26px;max-width:360px;text-align:center;font-size:17px;line-height:1.8}
+#ts{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--pd);color:#fff;padding:8px 20px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:12}
+.pane{display:none}.pane.on{display:block}
 </style></head><body>
 <header><h1>🌿 饮食 · 体重记录</h1>
-<nav id="nav"></nav></header><div class="scal"></div>
+<nav id="nav"></nav></header>
 <main>
 <div class="pane" id="p0"></div><div class="pane" id="p1"></div><div class="pane" id="p2"></div>
 </main>
 <div id="md"><div class="box"><div id="mdt"></div><div id="mdb" style="margin-top:6px"></div></div></div>
+<div id="dy" onclick="if(event.target==this)this.style.display='none'"><div class="sheet" id="dyc"></div></div><div id="pd"><div class="sheet" id="pdc"></div></div><div id="ts"></div>
 <div id="lb" onclick="this.style.display='none'"><img id="lbi"></div>
 <script>
 const K='dietWeightV1',$=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
@@ -93,12 +83,12 @@ let x0=Math.min(...xs),x1=Math.max(...xs);if(x0==x1){x0-=864e5;x1+=864e5}
 let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0||1)*.15;y0-=pad;y1+=pad;
 const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
 let s=`<svg viewBox="0 0 ${W} ${H}">`;
-if(o.band)s+=`<rect x="${L}" y="${Y(o.band[1])}" width="${W-L-R}" height="${Y(o.band[0])-Y(o.band[1])}" fill="#E6DAEE" opacity=".55"/><text x="${L+4}" y="${Y(o.band[1])+12}" font-size="10" fill="#9A7DB2">${o.bandLabel}</text>`;
-for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E9DDC2"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#9A8BA0">${f1(v)}</text>`}
-for(let i=0;i<=4;i++){const t=x0+(x1-x0)*i/4,d=new Date(t);s+=`<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#9A8BA0">${d.getMonth()+1}/${d.getDate()}</text>`}
-if(o.ref!=null)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#7D5F96" stroke-dasharray="6 4"/><text x="${W-R}" y="${Y(o.ref)-4}" font-size="11" text-anchor="end" fill="#7D5F96">${o.refLabel}</text>`;
-s+=`<polyline fill="none" stroke="#9A7DB2" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.t)+','+Y(p.v)).join(' ')}"/>`;
-pts.forEach(p=>s+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4" fill="#FCF7EA" stroke="#9A7DB2" stroke-width="2"><title>${p.l}：${f1(p.v)}</title></circle>`);
+if(o.band)s+=`<rect x="${L}" y="${Y(o.band[1])}" width="${W-L-R}" height="${Y(o.band[0])-Y(o.band[1])}" fill="#EBE2F5" opacity=".55"/><text x="${L+4}" y="${Y(o.band[1])+12}" font-size="10" fill="#8B6BB1">${o.bandLabel}</text>`;
+for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#EADFC8"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#8E8499">${f1(v)}</text>`}
+for(let i=0;i<=4;i++){const t=x0+(x1-x0)*i/4,d=new Date(t);s+=`<text x="${X(t)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#8E8499">${d.getMonth()+1}/${d.getDate()}</text>`}
+if(o.ref!=null)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#6B4F94" stroke-dasharray="6 4"/><text x="${W-R}" y="${Y(o.ref)-4}" font-size="11" text-anchor="end" fill="#6B4F94">${o.refLabel}</text>`;
+s+=`<polyline fill="none" stroke="#8B6BB1" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.t)+','+Y(p.v)).join(' ')}"/>`;
+pts.forEach(p=>s+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4" fill="#FFFDF7" stroke="#8B6BB1" stroke-width="2"><title>${p.l}：${f1(p.v)}</title></circle>`);
 return s+'</svg>'}
 
 /* 体重总览 */
@@ -122,40 +112,56 @@ const c=(a,x,y)=>`<div class="stat ${a}"><small>${x}</small><b>${y}</b></div>`;
 return `<div class="stats">${c('','今天已记录',ms.filter(e=>e.date==today).length+' 餐')}${c('','连续记录',st+' 天')}${c('alt','本月记录天数',new Set(mm.map(e=>e.date)).size+' 天')}${c('alt','本月共记录',mm.length+' 餐')}${c('alt','本月照片',mm.filter(e=>e.img).length+' 张')}</div>`}
 
 /* 饮食 */
-function diet(){const y=cur.getFullYear(),m=cur.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+const MT=['早餐','午餐','晚餐','加餐'],MC={早餐:'#F4B860',午餐:'#7FB89A',晚餐:'#E88FA5',加餐:'#78B7D9'};
+const autoMeal=()=>{const h=new Date().getHours();return h<10?'早餐':h<14?'午餐':h<16?'加餐':h<21?'晚餐':'加餐'};
+let mt=autoMeal();
+function setMt(t){mt=t;document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.t==t))}
+function toast(m){const t=$('#ts');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1600)}
+function diet(){const dr=$('#mx')?$('#mx').value:'',y=cur.getFullYear(),m=cur.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
 let c=['一','二','三','四','五','六','日'].map(d=>`<div class="h">${d}</div>`).join('')+'<div class="d e"></div>'.repeat(first);
-for(let d=1;d<=n;d++){const k=`${y}-${p2(m+1)}-${p2(d)}`,ms=S.meals.filter(e=>e.date==k),im=ms.find(e=>e.img);
-c+=`<div class="d ${k==today?'t':''} ${k==sel?'s':''}" onclick="sel='${k}';diet()">${d}${im?`<img src="${im.img}">`:''}${ms.length?`<i>${ms.length}</i>`:''}</div>`}
-const ms=S.meals.filter(e=>e.date==sel).sort((a,b)=>a.time<b.time?-1:1);
-$('#p0').innerHTML=`<div class="card"><h3>🍚 记录饮食</h3><div class="row"><div><label>日期</label><input type="date" id="md2" value="${sel}" onchange="if(this.value){sel=this.value;cur=new Date(sel+'T00:00');diet()}"></div>${hm('m',new Date().getHours(),new Date().getMinutes())}<div><label>餐次</label><select id="mt"><option>早餐</option><option>午餐</option><option>晚餐</option><option>加餐</option></select></div></div>
-<label>吃了什么</label><textarea id="mx" placeholder="例如：燕麦粥一碗、鸡蛋两个"></textarea>
-<label>照片（可选）</label><input type="file" id="mf" accept="image/*"><br><button class="btn" onclick="addMeal()">保存这一餐</button></div>`+dstats()+`<div class="card"><div class="mb"><button class="btn ghost" onclick="mon(-1)">‹</button><h3>${y} 年 ${m+1} 月</h3><button class="btn ghost" onclick="mon(1)">›</button></div><div class="cal">${c}</div></div>
-<div class="card"><h3>${sel} 的饮食</h3>${ms.map(e=>`<div class="meal">${e.img?`<img src="${e.img}" onclick="big(this.src)">`:''}<div class="grow"><span class="tag">${e.type}</span>${e.time}<p>${esc(e.text||'')}</p></div><button class="x" onclick="delMeal('${e.id}')">✕</button></div>`).join('')||'<div class="empty">这天还没有记录。</div>'}</div>`}
+for(let d=1;d<=n;d++){const k=`${y}-${p2(m+1)}-${p2(d)}`,ts=new Set(S.meals.filter(e=>e.date==k).map(e=>e.type));
+c+=`<div class="d ${k==today?'t':''} ${k==sel?'s':''}" onclick="pick('${k}')"><span>${d}</span><div class="dots">${MT.filter(t=>ts.has(t)).map(t=>`<b style="background:${MC[t]}"></b>`).join('')}</div></div>`}
+const now=new Date();
+$('#p0').innerHTML=`<div class="card"><h3>🍚 记录饮食</h3><div class="chips">${MT.map(t=>`<button class="chip ${t==mt?'on':''}" data-t="${t}" style="--c:${MC[t]}" onclick="setMt('${t}')">${t}</button>`).join('')}</div>
+<div class="row"><div><label>日期</label><input type="date" id="md2" value="${sel}" onchange="if(this.value){sel=this.value;cur=new Date(sel+'T00:00');diet()}"></div>${hm('m',now.getHours(),now.getMinutes())}</div>
+<textarea id="mx" placeholder="吃了什么？"></textarea>
+<div class="row2"><label class="btn ghost" style="margin:0">📷 照片<input type="file" id="mf" accept="image/*" hidden onchange="$('#pn').textContent='已选 1 张'"></label><span id="pn" class="mute grow"></span><button class="btn" onclick="addMeal()">保存</button></div></div>`
++dstats()+`<div class="card"><div class="mb"><button class="btn ghost" onclick="mon(-1)">‹</button><h3>${y} 年 ${m+1} 月</h3><button class="btn ghost" onclick="mon(1)">›</button></div><div class="cal">${c}</div><div class="mute" style="margin-top:8px">点日期查看当天记录　${MT.map(t=>`<span style="color:${MC[t]}">●</span>${t}`).join(' ')}</div></div>`;
+$('#mx').value=dr}
+function pick(k){sel=k;cur=new Date(k+'T00:00');diet();openDay(k)}
+function openDay(k){const ms=S.meals.filter(e=>e.date==k).sort((a,b)=>a.time<b.time?-1:1);
+$('#dyc').innerHTML=`<h3>${k}${k==today?'（今天）':''}</h3>`+(ms.map(e=>`<div class="meal">${e.img?`<img src="${e.img}" onclick="big(this.src)">`:''}<div class="grow"><span class="tag" style="background:${MC[e.type]}">${e.type}</span> ${e.time}<p>${esc(e.text||'')}</p></div><button class="x" onclick="delMeal('${e.id}')">✕</button></div>`).join('')||'<div class="empty">这天还没有记录。</div>')+`<div class="row2"><button class="btn ghost grow" onclick="$('#dy').style.display='none'">关闭</button><button class="btn grow" onclick="$('#dy').style.display='none';scrollTo(0,0)">给这天添加</button></div>`;$('#dy').style.display='flex'}
 function mon(d){cur=new Date(cur.getFullYear(),cur.getMonth()+d,1);diet()}
 function big(s){$('#lbi').src=s;$('#lb').style.display='flex'}
 function addMeal(){const f=$('#mf').files[0],text=$('#mx').value.trim();if(!text&&!f)return note('请写点文字或选一张照片');
-const push=img=>{S.meals.push({id:Date.now()+''+Math.random().toString(36).slice(2,5),date:sel,time:$('#mh').value+':'+$('#mm').value,type:$('#mt').value,text,img});save();diet()};
+const push=img=>{S.meals.push({id:Date.now()+''+Math.random().toString(36).slice(2,5),date:sel,time:$('#mh').value+':'+$('#mm').value,type:mt,text,img});save();$('#mx').value='';diet();toast('已保存 ✓')};
 if(!f)return push('');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);push(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)}
-function delMeal(id){ask('删除这条饮食记录？',()=>{S.meals=S.meals.filter(e=>e.id!=id);save();diet()})}
+function delMeal(id){ask('删除这条饮食记录？',()=>{S.meals=S.meals.filter(e=>e.id!=id);save();diet();if($('#dy').style.display=='flex')openDay(sel)})}
 
 /* 体重 */
-function wt(){const n=new Date(),w=sortedW().reverse();
-$('#p1').innerHTML=`<div class="card"><h3>⚖️ 记录体重</h3><div class="row"><div><label>日期</label><input type="date" id="wd" value="${today}"></div>${hm('w',n.getHours(),n.getMinutes())}</div>
-<div class="row"><div><label>体重</label><input type="number" id="wv" step="0.1" min="0" inputmode="decimal"></div><div><label>单位</label><select id="wu"><option value="kg" ${S.unit=='kg'?'selected':''}>公斤</option><option value="jin" ${S.unit=='jin'?'selected':''}>斤</option></select></div></div>
-<button class="btn" onclick="addW()">保存体重</button></div>`+wstats()+wcharts()+`<div class="card"><h3>历史记录（显示单位：${U()}）</h3>${w.map(r=>`<div class="wl"><span>${r.t.replace('T',' ')}</span><span><b>${f1(D(r.kg))} ${U()}</b>${S.height>0?'　BMI '+f1(bmi(r.kg)):''} <button class="x" onclick="delW('${r.id}')">✕</button></span></div>`).join('')||'<div class="empty">暂无记录。</div>'}</div>`}
-function addW(){const v=parseFloat($('#wv').value);if(!(v>0)||!$('#wd').value)return note('请填写日期和体重');
-S.weights.push({id:Date.now()+'',t:`${$('#wd').value}T${$('#wh').value}:${$('#wm').value}`,kg:$('#wu').value=='jin'?v/2:v});save();wt();remind(S.weights[S.weights.length-1].kg)}
+let W={v:0,u:null},PD={};
+const wtxt=()=>W.v?`${W.v} ${W.u=='jin'?'斤':'公斤'}`:'点这里输入体重';
+function pad(t,v,u,cb){PD={t,v:String(v||''),u,cb};padR();$('#pd').style.display='flex'}
+function padR(){const u=PD.u;$('#pdc').innerHTML=`<div class="pdt">${PD.t}</div><div class="pdv">${PD.v||'0'}<small>${u?(u=='jin'?'斤':'公斤'):'厘米'}</small></div>${u?`<div class="seg"><button class="${u=='kg'?'on':''}" onclick="PD.u='kg';padR()">公斤</button><button class="${u=='jin'?'on':''}" onclick="PD.u='jin';padR()">斤</button></div>`:''}<div class="keys">${[1,2,3,4,5,6,7,8,9,'.',0,'⌫'].map(k=>`<button onclick="pk('${k}')">${k}</button>`).join('')}</div><div class="row2"><button class="btn ghost grow" onclick="$('#pd').style.display='none'">取消</button><button class="btn grow" onclick="pok()">确定</button></div>`}
+function pk(k){let v=PD.v;if(k=='⌫')v=v.slice(0,-1);else if(k=='.'){if(!v.includes('.'))v=(v||'0')+'.'}else if(v.length<6)v=(v=='0'?'':v)+k;PD.v=v;padR()}
+function pok(){const n=parseFloat(PD.v);if(!(n>0))return;$('#pd').style.display='none';PD.cb(n,PD.u)}
+function padW(){pad('输入体重',W.v||'',W.u,(n,u)=>{W={v:n,u};$('#wvb').textContent=wtxt()})}
+function wt(){const n=new Date(),w=sortedW().reverse();if(!W.v)W.u=S.unit;
+$('#p1').innerHTML=`<div class="card"><h3>⚖️ 记录体重</h3><label>体重（点开后可选公斤或斤）</label><button class="big" id="wvb" onclick="padW()">${wtxt()}</button>
+<div class="row"><div><label>日期</label><input type="date" id="wd" value="${today}"></div>${hm('w',n.getHours(),n.getMinutes())}</div>
+<div class="row2"><button class="btn grow" onclick="addW()">保存体重</button></div></div>`+wstats()+wcharts()+`<div class="card"><h3>历史记录（${U()}）</h3>${w.map(r=>`<div class="wl"><span>${r.t.replace('T',' ')}</span><span><b>${f1(D(r.kg))} ${U()}</b>${S.height>0?'　BMI '+f1(bmi(r.kg)):''} <button class="x" onclick="delW('${r.id}')">✕</button></span></div>`).join('')||'<div class="empty">暂无记录。</div>'}</div>`}
+function addW(){if(!(W.v>0)||!$('#wd').value)return note('请先输入体重');const kg=W.u=='jin'?W.v/2:W.v;
+S.weights.push({id:Date.now()+'',t:`${$('#wd').value}T${$('#wh').value}:${$('#wm').value}`,kg});save();W={v:0,u:W.u};wt();remind(kg)}
 function delW(id){ask('删除这条体重记录？',()=>{S.weights=S.weights.filter(e=>e.id!=id);save();wt()})}
 
 /* 目标与备份 */
-function goal(){$('#p2').innerHTML=(S.height>0?'':'<div class="card"><b>欢迎使用！</b>先填写身高，就能看到 BMI；再设一个目标体重和日期，每次记录体重都会提醒你离目标还有多远。</div>')+`<div class="card"><h3>🎯 基本设置</h3><div class="row"><div><label>身高（厘米，用于计算 BMI）</label><input type="number" id="gh" value="${S.height||''}"></div>
-<div><label>显示单位</label><select id="gu"><option value="kg" ${S.unit=='kg'?'selected':''}>公斤</option><option value="jin" ${S.unit=='jin'?'selected':''}>斤</option></select></div></div>
-<div class="row"><div><label>目标体重（按上面所选单位）</label><input type="number" step="0.1" id="gw" value="${S.goal.w?f1(D(S.goal.w)):''}"></div>
-<div><label>目标日期</label><input type="date" id="gd" value="${S.goal.date}"></div></div>
-<button class="btn" onclick="saveGoal()">保存设置</button></div>
+function goal(){const g=S.goal;$('#p2').innerHTML=(S.height>0?'':'<div class="card"><b>欢迎使用！</b>先点下面填写身高，再设目标体重和日期。</div>')+`<div class="card"><h3>🎯 基本设置 <small class="mute">修改后自动保存</small></h3>
+<label>身高</label><button class="big" onclick="pad('身高',S.height,null,n=>{S.height=n;save();goal()})">${S.height?S.height+' 厘米':'点这里填写'}</button>
+<label>显示单位</label><div class="seg"><button class="${S.unit=='kg'?'on':''}" onclick="S.unit='kg';save();goal()">公斤</button><button class="${S.unit=='jin'?'on':''}" onclick="S.unit='jin';save();goal()">斤</button></div>
+<label>目标体重</label><button class="big" onclick="pad('目标体重',S.goal.w?f1(D(S.goal.w)):'',S.unit,(n,u)=>{S.goal.w=u=='jin'?n/2:n;save();goal()})">${g.w?f1(D(g.w))+' '+U():'点这里设置'}</button>
+<label>目标日期</label><input type="date" value="${g.date}" onchange="S.goal.date=this.value;save()"></div>
 <div class="card"><h3>备份</h3><p class="empty">数据保存在本机应用里，容量足够存很多照片。换电脑或重装前，请先导出备份。</p>
-<button class="btn" onclick="exp()">导出备份文件</button> <label class="btn ghost" style="display:inline-block;color:var(--p)">导入备份<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label></div>`}
-function saveGoal(){const u=$('#gu').value;S.unit=u;S.height=parseFloat($('#gh').value)||0;const g=parseFloat($('#gw').value)||0;S.goal={w:u=='jin'?g/2:g,date:$('#gd').value};save();setTab(1)}
+<div class="row2"><button class="btn" onclick="exp()">导出备份文件</button><label class="btn ghost" style="margin:0">导入备份<input type="file" accept=".json" hidden onchange="imp(this.files[0])"></label></div></div>`}
 function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='饮食体重备份-'+today+'.json';document.body.appendChild(a);a.click();a.remove()}
 function imp(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.weights)||!Array.isArray(d.meals))throw 0;ask('导入会覆盖当前所有数据，确定吗？',()=>{S=Object.assign({},DEF,d);save();setTab(0)})}catch(e){note('这不是有效的备份文件')}};r.readAsText(f)}
 (async()=>{let d=null;try{d=await DB.get()}catch(e){}
